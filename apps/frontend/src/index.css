@@ -1,271 +1,139 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&display=swap');
 @import "tailwindcss";
 
-:root {
-  /*BASE*/
-  --color-background: #0a0a0a;
-  --color-foreground: #dce5d9;
-
-  /*SURFACES*/
-  --color-surface: #0a0a0a;
-  --color-surface-dim: #0e0e0e;
+@theme {
+  --color-background: #0A0A0A;
+  --color-surface: #212222;
+  --color-surface-dim: #0d150f;
   --color-surface-bright: #333b33;
+  --color-surface-container-lowest: #0d0d0d;
+  --color-surface-container-low: #161d16;
+  --color-surface-container: #1c1c1c;
+  --color-surface-container-high: #242c24;
+  --color-surface-container-highest: #2f372f;
+  --color-surface-variant: #2e2e2e;
 
-  --color-surface-lowest: #08100a;
-  --color-surface-low: #161d16;
-  --color-surface-default: #1a221a;
-  --color-surface-high: #242c24;
-  --color-surface-highest: #2f372f;
+  --color-on-background: #dce5d9;
+  --color-on-surface: #dce5d9;
+  --color-on-surface-variant: #d0c5af;
+  --color-inverse-surface: #dce5d9;
+  --color-inverse-on-surface: #2a322b;
 
-  /*TEXT*/
-  --color-text-primary: #dce5d9;
-  --color-text-secondary: #d0c5af;
-  --color-text-muted: #99907c;
-  --color-text-inverse: #2a322b;
-
-  /*PRIMARY*/
   --color-primary: #f2ca50;
-  --color-primary-hover: #e9c349;
-  --color-primary-active: #d4af37;
-
-  --color-on-primary: #3c2f00;
-
-  --color-primary-container: #d4af37;
-  --color-on-primary-container: #554300;
-
   --color-primary-fixed: #ffe088;
   --color-primary-fixed-dim: #e9c349;
+  --color-primary-container: #d4af37;
+  --color-on-primary: #3c2f00;
+  --color-on-primary-container: #554300;
+  --color-on-primary-fixed: #241a00;
+  --color-on-primary-fixed-variant: #574500;
+  --color-inverse-primary: #735c00;
 
-  --color-primary-inverse: #735c00;
-
-  /*SECONDARY*/
   --color-secondary: #c9c6c5;
-  --color-secondary-hover: #d7d4d3;
-  --color-secondary-active: #b4b1b0;
-
-  --color-on-secondary: #313030;
-
   --color-secondary-container: #4a4949;
+  --color-on-secondary: #313030;
   --color-on-secondary-container: #bab8b7;
+  --color-secondary-fixed: #e5e2e1;
+  --color-secondary-fixed-dim: #c9c6c5;
+  --color-on-secondary-fixed: #1c1b1b;
+  --color-on-secondary-fixed-variant: #474646;
 
-  /*TERTIARY*/
   --color-tertiary: #d0cdcd;
-  --color-tertiary-hover: #dedbdb;
-  --color-tertiary-active: #b9b6b6;
-
-  --color-on-tertiary: #313030;
-
   --color-tertiary-container: #b4b2b2;
+  --color-on-tertiary: #313030;
   --color-on-tertiary-container: #454544;
-
-  /*STATUS*/
-  --color-success: #6dd58c;
-  --color-on-success: #00210f;
-
-  --color-warning: #ffb95c;
-  --color-on-warning: #2b1700;
+  --color-tertiary-fixed: #e5e2e1;
+  --color-tertiary-fixed-dim: #c8c6c5;
+  --color-on-tertiary-fixed: #1c1b1b;
+  --color-on-tertiary-fixed-variant: #474746;
 
   --color-error: #ffb4ab;
-  --color-on-error: #690005;
-
   --color-error-container: #93000a;
+  --color-on-error: #690005;
   --color-on-error-container: #ffdad6;
 
-  --color-info: #7dcfff;
-  --color-on-info: #001b2e;
+  --color-outline: #99907c;
+  --color-outline-variant: #4d4635;
 
-  /*BORDERS*/
-  --color-border: #4d4635;
-  --color-border-strong: #99907c;
-  --color-border-soft: #2f372f;
+  --font-heading: "Oswald", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 
-  /*STATES*/
-  --color-hover-overlay: rgba(255, 255, 255, 0.04);
-  --color-pressed-overlay: rgba(255, 255, 255, 0.08);
-  --color-focus-ring: rgba(242, 202, 80, 0.35);
-
-  /*CARDS / SIDEBAR / NAVBAR*/
-  --color-card: var(--color-surface-default);
-  --color-card-hover: var(--color-surface-high);
-
-  --color-sidebar: #111811;
-  --color-sidebar-hover: #1a221a;
-  --color-sidebar-active: #242c24;
-
-  --color-navbar: rgba(13, 21, 15, 0.85);
-
-  /*INPUTS*/
-  --color-input-bg: #20201c;
-  --color-input-border: #4d4635;
-  --color-input-border-focus: var(--color-primary);
-
-  --color-placeholder: #7f7766;
-
-  /*BUTTONS*/
-  --color-button-primary: var(--color-primary);
-  --color-button-primary-hover: var(--color-primary-hover);
-  --color-button-primary-active: var(--color-primary-active);
-
-  --color-button-secondary: #2f372f;
-  --color-button-secondary-hover: #3a443a;
-
-  /*TABLE*/
-  --color-table-header: #1f271f;
-  --color-table-row: #161d16;
-  --color-table-row-hover: #242c24;
-
-  /*CHARTS*/
-  --color-chart-1: #f2ca50;
-  --color-chart-2: #6dd58c;
-  --color-chart-3: #7dcfff;
-  --color-chart-4: #ffb95c;
-  --color-chart-5: #d0cdcd;
-
-  /*SHADOWS*/
-  --shadow-color: rgba(0, 0, 0, 0.35);
-
-  /*TYPOGRAPHY*/
-  --font-heading: "Oswald", sans-serif;
-  --font-body: "Inter", sans-serif;
-
-  /* DISPLAY */
-  --text-display-lg-size: 64px;
-  --text-display-lg-weight: 700;
-  --text-display-lg-line-height: 72px;
-  --text-display-lg-letter-spacing: -0.02em;
-
-  /* HEADLINE */
-  --text-headline-lg-size: 40px;
-  --text-headline-lg-weight: 600;
-  --text-headline-lg-line-height: 48px;
-
-  --text-headline-lg-mobile-size: 32px;
-  --text-headline-lg-mobile-weight: 600;
-  --text-headline-lg-mobile-line-height: 40px;
-
-  --text-headline-md-size: 24px;
-  --text-headline-md-weight: 500;
-  --text-headline-md-line-height: 32px;
-
-  /* BODY */
-  --text-body-lg-size: 18px;
-  --text-body-lg-weight: 400;
-  --text-body-lg-line-height: 28px;
-
-  --text-body-md-size: 16px;
-  --text-body-md-weight: 400;
-  --text-body-md-line-height: 24px;
-
-  /* LABEL */
-  --text-label-lg-size: 14px;
-  --text-label-lg-weight: 600;
-  --text-label-lg-line-height: 20px;
-  --text-label-lg-letter-spacing: 0.05em;
-
-  --text-label-sm-size: 12px;
-  --text-label-sm-weight: 500;
-  --text-label-sm-line-height: 16px;
-
-  /*BORDER RADIUS*/
-  --radius-sm: 0.25rem;
-  --radius: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
   --radius-full: 9999px;
-
-  /*SPACING*/
-  --spacing-unit: 8px;
-
-  --spacing-container: 24px;
-  --spacing-gutter: 16px;
-
-  --spacing-stack-sm: 8px;
-  --spacing-stack-md: 16px;
-  --spacing-stack-lg: 32px;
-
-  /*SHADOWS*/
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.25);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.35);
-
-  /*TRANSITIONS*/
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 350ms ease;
-
-  /*Z-INDEX*/
-  --z-sidebar: 100;
-  --z-navbar: 200;
-  --z-modal: 1000;
-  --z-toast: 1100;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  * {
+    border-color: var(--color-outline-variant);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  /* Textura sutil de octógono usada nos planos de fundo (artes marciais) */
+  .octagon-bg {
+    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .yellow-glow {
+    box-shadow: 0 0 15px rgba(242, 202, 80, 0.35), 0 0 5px rgba(242, 202, 80, 0.2);
+  }
+
+  .yellow-glow-hover:hover {
+    box-shadow: 0 0 20px rgba(242, 202, 80, 0.55), 0 0 10px rgba(242, 202, 80, 0.35);
+  }
+
+  .red-glow-hover:hover {
+    box-shadow: 0 0 15px rgba(255, 180, 171, 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0992c0;
+    border-radius: 10px;
+  }
 }
 
-body {
-  margin: 0;
-  overflow: hidden;
-  min-height: 100vh;
-
-  background: var(--color-background);
-  color: var(--color-text-primary);
-
-  font-family: var(--font-body);
-
-  text-rendering: optimizeLegibility;
-
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-img,
-svg,
-video {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-::selection {
-  background: var(--color-primary);
-  color: #000;
-}
-
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px var(--color-input-bg) inset !important;
-  -webkit-text-fill-color: var(--color-text-primary) !important;
-  border: 1px solid var(--color-input-border) !important;
-  transition: background-color 5000s ease-in-out 0s;
+  user-select: none;
 }

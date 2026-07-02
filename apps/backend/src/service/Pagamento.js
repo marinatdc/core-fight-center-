@@ -85,8 +85,11 @@ Pagamento.init(
     tableName: 'pagamentos',
     timestamps: true,
     hooks: {
-      // Calcula valorFinal automaticamente sempre que um pagamento é criado ou atualizado
-      beforeSave: (pagamento) => {
+      // Calcula valorFinal automaticamente sempre que um pagamento é criado ou atualizado.
+      // Precisa ser beforeValidate (e não beforeSave) porque valorFinal é NOT NULL:
+      // a validação de campos obrigatórios roda antes de beforeSave, então um beforeSave
+      // preencheria o campo tarde demais e a criação falharia com "valorFinal cannot be null".
+      beforeValidate: (pagamento) => {
         const desconto = pagamento.desconto || 0;
         pagamento.valorFinal = Number(pagamento.valor) - Number(desconto);
       },

@@ -1,18 +1,3 @@
-//Onde vai ficar o arquivo de conexão do Sequelize
-
-import { Sequelize } from "sequelize";
-import "dotenv/config";
-
-const sequelize = new Sequelize(
-   process.env.DB_NAME, 
-   process.env.DB_USER,  
-   process.env.DB_PASSWORD, 
-   {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    dialect: "postgres",
-    logging: false
-   }
-);
-
-export default sequelize;
+// Mantido por compatibilidade — todo o projeto usa a mesma instância de
+// conexão definida em connection.js (ver comentário lá para mais contexto).
+export { default } from './connection.js';
