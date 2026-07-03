@@ -78,6 +78,7 @@ export default function AlunoForm() {
         ...form,
         planoId: form.planoId ? Number(form.planoId) : null,
         diaVencimento: form.diaVencimento ? Number(form.diaVencimento) : null,
+        comoConheceu: form.comoConheceu || null,
         modalidades: modalidadesSelecionadas,
       };
       if (editando) {
@@ -248,6 +249,19 @@ export default function AlunoForm() {
             </Secao>
 
             <Secao titulo="Observações internas">
+              <Campo label="Como conheceu">
+                <select
+                  value={form.comoConheceu}
+                  onChange={(e) => atualizarCampo("comoConheceu", e.target.value)}
+                  className={INPUT}
+                >
+                  <option value="">Selecione</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="indicacao">Indicação</option>
+                  <option value="google">Google</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </Campo>
               <Campo label="Notas da equipe (não visível ao aluno)" className="md:col-span-2">
                 <textarea
                   rows={3}

@@ -5,6 +5,7 @@ import Topbar from "../../components/layout/Topbar.jsx";
 import { EstadoCarregamento, EstadoErro, EstadoVazio, StatusBadge } from "../../components/ui/Estados.jsx";
 import { useApi } from "../../hooks/useApi.js";
 import { alunosApi } from "../../api/alunos.js";
+import Button from "../../components/button/Button.jsx";
 
 export default function AlunosLista() {
   const [busca, setBusca] = useState("");
@@ -26,16 +27,17 @@ export default function AlunosLista() {
       <div className="flex-1 overflow-y-auto p-6 lg:p-10 space-y-6">
         <div className="flex flex-wrap justify-between items-end gap-4">
           <div>
-            <h2 className="font-heading text-3xl uppercase tracking-tight">Alunos</h2>
-            <p className="text-on-surface-variant text-sm">Gestão de matrículas, planos e modalidades</p>
+            <h2 className="font-heading text-3xl font-bold uppercase tracking-tight">Alunos</h2>
+            <p className="text-tertiary-container text-sm">Gestão de matrículas, planos e modalidades</p>
           </div>
-          <Link
-            to="/alunos/novo"
-            className="bg-error text-on-error px-5 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider flex items-center gap-2 hover:brightness-110 transition-all"
-          >
-            <span className="material-symbols-outlined text-[18px]">add</span>
-            Nova Matrícula
-          </Link>
+          <div className="w-55">
+            <Button
+              to="/alunos/novo"
+              icon="add"
+            >
+              Nova Matrícula
+            </Button>
+          </div>
         </div>
 
         {erro ? (
@@ -49,15 +51,15 @@ export default function AlunosLista() {
             descricao="Cadastre a primeira matrícula ou ajuste o termo de busca."
           />
         ) : (
-          <div className="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+          <div className="bg-surface border border-inverse-primary rounded-xl overflow-hidden">
             <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-outline-variant text-on-surface-variant text-xs uppercase tracking-widest">
-                  <th className="py-4 px-6 font-normal">Aluno</th>
-                  <th className="py-4 px-6 font-normal">Plano</th>
-                  <th className="py-4 px-6 font-normal">Modalidades</th>
-                  <th className="py-4 px-6 font-normal">Status</th>
-                  <th className="py-4 px-6 font-normal text-right">Ação</th>
+              <thead className="bg-on-primary">
+                <tr className="border-b border-inverse-primary text-on-surface-variant text-xs uppercase tracking-widest">
+                  <th className="py-4 px-6 font-bold">Aluno</th>
+                  <th className="py-4 px-6 font-bold">Plano</th>
+                  <th className="py-4 px-6 font-bold">Modalidades</th>
+                  <th className="py-4 px-6 font-bold">Status</th>
+                  <th className="py-4 px-6 font-bold text-right">Ação</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/30">
@@ -65,12 +67,9 @@ export default function AlunosLista() {
                   <tr key={aluno.id} className="hover:bg-surface-variant/30 transition-colors">
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center font-heading uppercase text-primary">
-                          {aluno.nome?.[0]}
-                        </div>
                         <div>
-                          <p className="font-semibold leading-none">{aluno.nome}</p>
-                          <p className="text-xs text-on-surface-variant">{aluno.email}</p>
+                          <p className="font-bold leading-none mb-">{aluno.nome}</p>
+                          <p className="text-xs text-tertiary-container">{aluno.email}</p>
                         </div>
                       </div>
                     </td>
@@ -96,7 +95,7 @@ export default function AlunosLista() {
                     <td className="py-4 px-6 text-right">
                       <Link
                         to={`/alunos/${aluno.id}`}
-                        className="bg-surface-variant px-3 py-1.5 rounded text-xs hover:bg-error hover:text-on-error transition-all inline-block"
+                        className="bg-surface-variant px-3 py-1.5 rounded text-xs hover:bg-primary hover:text-on-primary transition-all inline-block"
                       >
                         Ver perfil
                       </Link>

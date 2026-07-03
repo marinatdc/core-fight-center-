@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth.js";
+import Button from "../button/Button.jsx";
 
 const ITENS_NAV = [
   { to: "/dashboard", icone: "dashboard", label: "Dashboard" },
@@ -44,18 +45,14 @@ export default function Sidebar() {
 
       {/* NOVA MATRÍCULA BUTTON*/}
       <div className="px-4 mb-6">
-        <NavLink
+        <Button
           to="/alunos/novo"
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold uppercase tracking-wider text-on-primary-container bg-primary transition-all duration-300 hover:shadow-[0_0_24px_rgba(242,202,80,0.10)] active:scale-[0.98]
-        "
+          icon="add"
         >
-          <span className="material-symbols-outlined text-[18px]">
-            add
-          </span>
           Nova Matrícula
-        </NavLink>
+        </Button>
       </div>
-      
+
 
       <div className="flex flex-col gap-3 border-t border-outline-variant pt-6">
         {/* USER BUTTON 

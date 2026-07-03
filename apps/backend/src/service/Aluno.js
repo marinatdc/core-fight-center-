@@ -27,7 +27,7 @@ Aluno.init(
       },
     },
 
-    // --- Dados pessoais ---
+    //Dados pessoais
     nome: {
       type: DataTypes.STRING(150),
       allowNull: false,
@@ -37,10 +37,6 @@ Aluno.init(
       allowNull: false,
       unique: true,
     },
-    rg: {
-      type: DataTypes.STRING(20),
-      allowNull: true,
-    },
     dataNascimento: {
       type: DataTypes.DATEONLY,
       allowNull: false,
@@ -49,12 +45,8 @@ Aluno.init(
       type: DataTypes.ENUM('M', 'F', 'O'),
       allowNull: true,
     },
-    foto: {
-      type: DataTypes.STRING,
-      allowNull: true,
-    },
 
-    // --- Contato ---
+    //Contato
     email: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -68,20 +60,8 @@ Aluno.init(
       allowNull: false,
       // Usado para notificações de cobrança e avisos via WhatsApp
     },
-    telefoneFixo: {
-      type: DataTypes.STRING(20),
-      allowNull: true,
-    },
-    contatoEmergenciaNome: {
-      type: DataTypes.STRING,
-      allowNull: true,
-    },
-    contatoEmergenciaTelefone: {
-      type: DataTypes.STRING(20),
-      allowNull: true,
-    },
 
-    // --- Endereço ---
+    //Endereço
     cep: {
       type: DataTypes.STRING(9),
       allowNull: true,
@@ -111,7 +91,7 @@ Aluno.init(
       allowNull: true,
     },
 
-    // --- Saúde ---
+    //Saúde
     restricoesMedicas: {
       type: DataTypes.TEXT,
       allowNull: true,
@@ -122,7 +102,7 @@ Aluno.init(
       allowNull: true,
     },
 
-    // --- Plano e financeiro ---
+    //Plano e financeiro
     diaVencimento: {
       type: DataTypes.INTEGER,
       allowNull: true,

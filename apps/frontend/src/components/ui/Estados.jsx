@@ -54,12 +54,12 @@ export function EstadoErro({ mensagem, onTentarNovamente }) {
 export function EstadoVazio({ icone = "inbox", titulo, descricao }) {
   return (
     <div className="flex-1 flex items-center justify-center py-24">
-      <div className="text-center space-y-2">
-        <span className="material-symbols-outlined text-on-surface-variant text-4xl opacity-50">
+      <div className="text-center space-y-1">
+        <span className="material-symbols-outlined text-4xl opacity-50 text-tertiary-container">
           {icone}
         </span>
-        <p className="font-heading text-lg">{titulo}</p>
-        {descricao && <p className="text-sm text-on-surface-variant max-w-sm">{descricao}</p>}
+        <p className="font-heading font-bold text-lg ">{titulo}</p>
+        {descricao && <p className="text-sm text-tertiary-container max-w-sm">{descricao}</p>}
       </div>
     </div>
   );
