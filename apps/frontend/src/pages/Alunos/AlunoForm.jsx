@@ -151,7 +151,7 @@ export default function AlunoForm() {
                 <select
                   value={form.sexo}
                   onChange={(e) => atualizarCampo("sexo", e.target.value)}
-                  className={INPUT}
+                  className={SELECT}
                 >
                   <option value="">Selecione</option>
                   <option value="M">Masculino</option>
@@ -163,7 +163,7 @@ export default function AlunoForm() {
                 <select
                   value={form.status}
                   onChange={(e) => atualizarCampo("status", e.target.value)}
-                  className={INPUT}
+                  className={SELECT}
                 >
                   <option value="ativo">Ativo</option>
                   <option value="inativo">Inativo</option>
@@ -198,7 +198,7 @@ export default function AlunoForm() {
                 <select
                   value={form.planoId}
                   onChange={(e) => atualizarCampo("planoId", e.target.value)}
-                  className={INPUT}
+                  className={SELECT}
                 >
                   <option value="">Selecione um plano</option>
                   {(planos || []).map((p) => (
@@ -232,8 +232,8 @@ export default function AlunoForm() {
                         key={m.id}
                         onClick={() => alternarModalidade(m.id)}
                         className={`px-4 py-2 rounded-full text-sm border transition-all ${selecionada
-                            ? "bg-error text-on-error border-error"
-                            : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-on-surface"
+                          ? "bg-error text-on-error border-error"
+                          : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-on-surface"
                           }`}
                       >
                         {m.nome}
@@ -254,7 +254,7 @@ export default function AlunoForm() {
                 <select
                   value={form.comoConheceu}
                   onChange={(e) => atualizarCampo("comoConheceu", e.target.value)}
-                  className={INPUT}
+                  className={SELECT}
                 >
                   <option value="">Selecione</option>
                   <option value="instagram">Instagram</option>
@@ -297,7 +297,10 @@ export default function AlunoForm() {
 }
 
 const INPUT =
-  "w-full bg-surface-container-lowest border border-outline-variant focus:border-error focus:ring-0 text-on-surface px-4 py-2.5 rounded-lg outline-none transition-all";
+  "w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-on-surface px-4 py-2.5 rounded-lg outline-none transition-all";
+
+const SELECT =
+  "w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-on-surface pl-4 pr-12 py-3 rounded-lg outline-none transition-all cursor-pointer";
 
 function Secao({ titulo, children }) {
   return (
