@@ -104,10 +104,10 @@ export default function AlunoForm() {
         ) : (
           <form onSubmit={aoSubmeter} className="max-w-3xl mx-auto space-y-8">
             <div>
-              <h2 className="font-heading text-3xl uppercase tracking-tight">
+              <h2 className="font-heading font-bold text-3xl uppercase tracking-tight">
                 {editando ? "Editar Aluno" : "Nova Matrícula"}
               </h2>
-              <p className="text-on-surface-variant text-sm">
+              <p className="text-secondary text-sm">
                 Os campos marcados com * são obrigatórios.
               </p>
             </div>
@@ -131,7 +131,9 @@ export default function AlunoForm() {
                 <input
                   required
                   value={form.cpf}
-                  onChange={(e) => atualizarCampo("cpf", e.target.value)}
+                  onChange={(e) =>
+                    atualizarCampo("cpf", formatarCPF(e.target.value))
+                  }
                   placeholder="000.000.000-00"
                   className={INPUT}
                 />
@@ -229,11 +231,10 @@ export default function AlunoForm() {
                         type="button"
                         key={m.id}
                         onClick={() => alternarModalidade(m.id)}
-                        className={`px-4 py-2 rounded-full text-sm border transition-all ${
-                          selecionada
+                        className={`px-4 py-2 rounded-full text-sm border transition-all ${selecionada
                             ? "bg-error text-on-error border-error"
                             : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-on-surface"
-                        }`}
+                          }`}
                       >
                         {m.nome}
                       </button>
@@ -301,7 +302,7 @@ const INPUT =
 function Secao({ titulo, children }) {
   return (
     <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
-      <h3 className="font-heading text-lg uppercase border-b border-outline-variant pb-3">{titulo}</h3>
+      <h3 className="font-heading font-bold text-lg uppercase border-b border-outline-variant pb-3">{titulo}</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>
     </div>
   );
@@ -314,4 +315,12 @@ function Campo({ label, children, className = "" }) {
       {children}
     </div>
   );
+}
+function formatarCPF(valor) {
+  const numeros = valor.replace(/\D/g, "").slice(0, 11);
+
+  return numeros
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 }

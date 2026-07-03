@@ -27,28 +27,28 @@ export default function AlunoDetalhe() {
           <EstadoCarregamento label="Carregando perfil..." />
         ) : (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
               {/* Resumo / Perfil */}
-              <div className="lg:col-span-4 bg-surface-container border border-outline-variant rounded-xl p-8 flex flex-col items-center text-center space-y-4">
+              <div className="bg-surface-container border border-outline-variant rounded-xl p-8 flex flex-col items-center text-center space-y-4">
                 <div className="w-32 h-32 rounded-full bg-surface-variant flex items-center justify-center font-heading text-5xl text-primary uppercase">
                   {aluno.nome?.[0]}
                 </div>
-                <div>
-                  <h2 className="font-heading text-2xl uppercase italic">{aluno.nome}</h2>
-                  <p className="text-on-surface-variant text-sm">{aluno.email}</p>
-                  <p className="text-on-surface-variant text-sm">{aluno.celular}</p>
+                <div className="space-y-3">
+                  <h2 className="font-heading text-2xl uppercase font-bold">{aluno.nome}</h2>
+                  <p className="text-on-secondary-container text-sm">{aluno.email}</p>
+                  <p className="text-on-secondary-container text-sm">{aluno.celular}</p>
                 </div>
                 <StatusBadge status={aluno.status} />
                 <div className="flex gap-3 w-full pt-4">
                   <Link
                     to={`/alunos/${id}/editar`}
-                    className="flex-1 bg-error py-3 rounded-lg text-sm font-bold uppercase tracking-wider text-on-error text-center hover:brightness-110 transition-all"
+                    className="flex-1 bg-primary py-3 rounded-lg text-sm font-bold uppercase tracking-wider text-on-primary text-center hover:brightness-110 transition-all"
                   >
                     Editar Perfil
                   </Link>
                   <button
                     onClick={aoRemover}
-                    className="w-12 h-12 border border-outline-variant rounded-lg flex items-center justify-center hover:bg-error/10 hover:text-error transition-all"
+                    className="w-12 h-12 border bg-error-container/25 border-on-error text-error-container rounded-lg flex items-center cursor-pointer justify-center  hover:bg-error/30 hover:text-error hover:border-error transition-all"
                     title="Remover aluno"
                   >
                     <span className="material-symbols-outlined">delete</span>
@@ -56,10 +56,10 @@ export default function AlunoDetalhe() {
                 </div>
               </div>
 
-              <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="lg:col-span-2 flex flex-col gap-6">
                 {/* Plano */}
                 <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
-                  <h3 className="font-heading text-lg uppercase border-b border-outline-variant pb-3">
+                  <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3">
                     Plano
                   </h3>
                   <LinhaInfo label="Plano ativo" valor={aluno.plano?.nome || "Nenhum plano associado"} />
@@ -73,12 +73,11 @@ export default function AlunoDetalhe() {
                         : "—"
                     }
                   />
-                  <LinhaInfo label="Dia de vencimento" valor={aluno.diaVencimento || "—"} />
                 </div>
 
                 {/* Modalidades e Turmas */}
                 <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
-                  <h3 className="font-heading text-lg uppercase border-b border-outline-variant pb-3">
+                  <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3">
                     Modalidades
                   </h3>
                   <div className="flex flex-wrap gap-2">
@@ -95,7 +94,10 @@ export default function AlunoDetalhe() {
                       <p className="text-sm text-on-surface-variant">Nenhuma modalidade vinculada.</p>
                     )}
                   </div>
-                  <h3 className="font-heading text-lg uppercase border-b border-outline-variant pb-3 pt-2">
+                </div>
+                {/*Turmas */}
+                <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
+                  <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3 pt-2">
                     Turmas
                   </h3>
                   <div className="space-y-2">
@@ -111,41 +113,6 @@ export default function AlunoDetalhe() {
                       <p className="text-sm text-on-surface-variant">Sem turmas vinculadas.</p>
                     )}
                   </div>
-                </div>
-
-                {/* Pagamentos */}
-                <div className="md:col-span-2 bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
-                  <h3 className="font-heading text-lg uppercase border-b border-outline-variant pb-3">
-                    Histórico de Pagamentos
-                  </h3>
-                  {(aluno.pagamentos || []).length === 0 ? (
-                    <p className="text-sm text-on-surface-variant">Nenhum pagamento registrado.</p>
-                  ) : (
-                    <table className="w-full text-left text-sm">
-                      <thead>
-                        <tr className="text-on-surface-variant text-xs uppercase tracking-widest">
-                          <th className="py-2 font-normal">Referência</th>
-                          <th className="py-2 font-normal">Vencimento</th>
-                          <th className="py-2 font-normal">Valor</th>
-                          <th className="py-2 font-normal">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-outline-variant/30">
-                        {aluno.pagamentos.map((p) => (
-                          <tr key={p.id}>
-                            <td className="py-2">{p.referencia || "—"}</td>
-                            <td className="py-2">{p.vencimento}</td>
-                            <td className="py-2">
-                              R$ {Number(p.valorFinal).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
-                            </td>
-                            <td className="py-2">
-                              <StatusBadge status={p.status} />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
                 </div>
               </div>
             </div>

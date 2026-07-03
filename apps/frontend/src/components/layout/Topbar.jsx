@@ -1,6 +1,6 @@
 export default function Topbar({ titulo, subtitulo, busca, onBuscaChange, placeholderBusca }) {
   return (
-    <header className="h-18 sticky top-0 bg-surface border-b border-on-tertiary-fixed-variant flex items-center justify-between px-6 z-30">
+    <header className="h-22 sticky top-0 bg-surface border-b border-on-tertiary-fixed-variant flex items-center justify-between px-8 z-30">
       <div className="flex items-center gap-4 flex-1 max-w-xl">
         {busca !== undefined ? (
           <div className="relative w-full">
@@ -17,8 +17,8 @@ export default function Topbar({ titulo, subtitulo, busca, onBuscaChange, placeh
           </div>
         ) : (
           <div>
-            {titulo && <h2 className="text-sm font-semibold text-on-surface">{titulo}</h2>}
-            {subtitulo && <p className="text-xs text-on-surface-variant">{subtitulo}</p>}
+            {titulo && <h2 className="text-lg font-bold text-on-surface">{titulo}</h2>}
+            {subtitulo && <p className="text-sm text-on-secondary-container">{subtitulo}</p>}
           </div>
         )}
       </div>
