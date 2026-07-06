@@ -57,6 +57,25 @@ export default function AlunoDetalhe() {
               </div>
 
               <div className="lg:col-span-2 flex flex-col gap-6">
+                {/* Endereço */}
+                <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
+                  <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3">
+                    Endereço
+                  </h3>
+                  {aluno.logradouro ? (
+                    <>
+                      <LinhaInfo
+                        label="Endereço"
+                        valor={`${aluno.logradouro}, ${aluno.numero || "s/n"}${aluno.complemento ? " - " + aluno.complemento : ""}`}
+                      />
+                      <LinhaInfo label="Bairro" valor={aluno.bairro || "—"} />
+                      <LinhaInfo label="Cidade/UF" valor={`${aluno.cidade || "—"} / ${aluno.uf || "—"}`} />
+                      <LinhaInfo label="CEP" valor={aluno.cep ? formatarCEP(aluno.cep) : "—"}/>
+                    </>
+                  ) : (
+                    <p className="text-sm text-on-surface-variant">Nenhum endereço cadastrado.</p>
+                  )}
+                </div>
                 {/* Plano */}
                 <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
                   <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3">
@@ -68,13 +87,12 @@ export default function AlunoDetalhe() {
                     valor={
                       aluno.plano
                         ? `R$ ${Number(aluno.plano.valor).toLocaleString("pt-BR", {
-                            minimumFractionDigits: 2,
-                          })}`
+                          minimumFractionDigits: 2,
+                        })}`
                         : "—"
                     }
                   />
                 </div>
-
                 {/* Modalidades e Turmas */}
                 <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
                   <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3">
@@ -114,6 +132,18 @@ export default function AlunoDetalhe() {
                     )}
                   </div>
                 </div>
+                {/* Observações internas */}
+                <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-4">
+                  <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3">
+                    Observações internas
+                  </h3>
+                  <div className="space-y-1.5">
+                    <span className="text-on-surface-variant text-xs uppercase">Notas da equipe</span>
+                    <p className="text-sm whitespace-pre-wrap">
+                      {aluno.observacoesInternas || "Nenhuma observação registrada."}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </>
@@ -130,4 +160,9 @@ function LinhaInfo({ label, valor }) {
       <span className="text-sm font-semibold">{valor}</span>
     </div>
   );
+}
+function formatarCEP(valor) {
+  const numeros = valor.replace(/\D/g, "").slice(0, 8);
+
+  return numeros.replace(/^(\d{5})(\d)/, "$1-$2");
 }

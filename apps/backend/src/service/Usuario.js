@@ -25,8 +25,6 @@ Usuario.init(
     senha: {
       type: DataTypes.STRING,
       allowNull: false,
-      // Nunca salvar em texto plano — sempre gerar hash com bcrypt
-      // antes de chamar Usuario.create() / Usuario.update()
     },
     role: {
       type: DataTypes.ENUM('admin', 'recepcao', 'professor', 'aluno'),
@@ -43,7 +41,7 @@ Usuario.init(
     sequelize,
     modelName: 'Usuario',
     tableName: 'usuarios',
-    timestamps: true, // cria createdAt e updatedAt automaticamente
+    timestamps: true,
   }
 );
 

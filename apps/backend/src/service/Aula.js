@@ -21,12 +21,10 @@ Aula.init(
     data: {
       type: DataTypes.DATEONLY,
       allowNull: false,
-      // Data em que a aula de fato ocorreu (YYYY-MM-DD)
     },
     horaInicio: {
       type: DataTypes.TIME,
       allowNull: false,
-      // Pode diferir do horário padrão da turma em caso de aula avulsa/reposição
     },
     horaFim: {
       type: DataTypes.TIME,
@@ -40,7 +38,6 @@ Aula.init(
     observacoes: {
       type: DataTypes.TEXT,
       allowNull: true,
-      // Anotação do professor sobre o conteúdo trabalhado na aula
     },
   },
   {

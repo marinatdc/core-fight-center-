@@ -35,13 +35,13 @@ export function EstadoCarregamento({ label = "Carregando dados..." }) {
 export function EstadoErro({ mensagem, onTentarNovamente }) {
   return (
     <div className="flex-1 flex items-center justify-center py-24">
-      <div className="max-w-md text-center bg-surface-container border border-error/30 rounded-xl p-8 space-y-4">
+      <div className="max-w-md text-center bg-error/10 border border-error/30 rounded-xl p-8 space-y-4">
         <span className="material-symbols-outlined text-error text-4xl">error</span>
         <p className="text-on-surface-variant text-sm">{mensagem}</p>
         {onTentarNovamente && (
           <button
             onClick={onTentarNovamente}
-            className="bg-error text-on-error px-4 py-2 rounded-lg text-sm font-bold uppercase tracking-wider hover:brightness-110 transition-all"
+            className="bg-error text-on-error px-4 py-2 rounded-lg text-sm font-bold uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
           >
             Tentar novamente
           </button>

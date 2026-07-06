@@ -1,13 +1,11 @@
 import bcrypt from 'bcryptjs';
 import { sequelize, Usuario, Modalidade, Professor, Plano } from '../model/index.js';
 
-// Roda com: node src/database/seed.js
-// Popula o banco com dados mínimos para começar a desenvolver e testar o sistema.
 
 async function seed() {
   try {
     await sequelize.authenticate();
-    await sequelize.sync(); // garante que as tabelas existem antes de inserir
+    await sequelize.sync();
 
     // --- Usuário admin padrão ---
     const senhaHash = await bcrypt.hash('admin123', 10);

@@ -6,7 +6,8 @@ const ITENS_NAV = [
   { to: "/dashboard", icone: "dashboard", label: "Dashboard" },
   { to: "/agenda", icone: "calendar_today", label: "Agenda" },
   { to: "/alunos", icone: "groups", label: "Alunos" },
-  { to: "/financeiro", icone: "payments", label: "Financeiro" },
+  { to: "/professores", icone: "sports_kabaddi", label: "Professores" },
+  { to: "/turmas", icone: "school", label: "Turmas" },
 ];
 
 export default function Sidebar() {

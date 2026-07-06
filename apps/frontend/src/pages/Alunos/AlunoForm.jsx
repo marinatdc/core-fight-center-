@@ -19,6 +19,13 @@ const VAZIO = {
   diaVencimento: "",
   comoConheceu: "",
   observacoesInternas: "",
+  cep: "",
+  logradouro: "",
+  numero: "",
+  complemento: "",
+  bairro: "",
+  cidade: "",
+  uf: "",
 };
 
 export default function AlunoForm() {
@@ -52,6 +59,13 @@ export default function AlunoForm() {
           diaVencimento: aluno.diaVencimento || "",
           comoConheceu: aluno.comoConheceu || "",
           observacoesInternas: aluno.observacoesInternas || "",
+          cep: aluno.cep || "",
+          logradouro: aluno.logradouro || "",
+          numero: aluno.numero || "",
+          complemento: aluno.complemento || "",
+          bairro: aluno.bairro || "",
+          cidade: aluno.cidade || "",
+          uf: aluno.uf || "",
         });
         setModalidadesSelecionadas((aluno.modalidades || []).map((m) => m.id));
       })
@@ -180,13 +194,16 @@ export default function AlunoForm() {
                   value={form.email}
                   onChange={(e) => atualizarCampo("email", e.target.value)}
                   className={INPUT}
+                  placeholder="nome@gmail.com"
                 />
               </Campo>
               <Campo label="Celular *">
                 <input
                   required
                   value={form.celular}
-                  onChange={(e) => atualizarCampo("celular", e.target.value)}
+                  onChange={(e) =>
+                    atualizarCampo("celular", formatarCelular(e.target.value))
+                  }
                   placeholder="(00) 90000-0000"
                   className={INPUT}
                 />
@@ -208,22 +225,11 @@ export default function AlunoForm() {
                   ))}
                 </select>
               </Campo>
-              <Campo label="Dia de vencimento">
-                <input
-                  type="number"
-                  min={1}
-                  max={31}
-                  value={form.diaVencimento}
-                  onChange={(e) => atualizarCampo("diaVencimento", e.target.value)}
-                  placeholder="Ex: 10"
-                  className={INPUT}
-                />
-              </Campo>
               <div className="md:col-span-2 space-y-2">
-                <label className="text-[11px] text-on-surface-variant uppercase tracking-wider">
+                <label className="text-[11px] text-on-surface-variant uppercase tracking-wider ">
                   Modalidades praticadas
                 </label>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {(modalidadesDisponiveis || []).map((m) => {
                     const selecionada = modalidadesSelecionadas.includes(m.id);
                     return (
@@ -231,8 +237,8 @@ export default function AlunoForm() {
                         type="button"
                         key={m.id}
                         onClick={() => alternarModalidade(m.id)}
-                        className={`px-4 py-2 rounded-full text-sm border transition-all ${selecionada
-                          ? "bg-error text-on-error border-error"
+                        className={`px-4 py-2 rounded-full text-sm border transition-all cursor-pointer ${selecionada
+                          ? "bg-primary text-on-primary border-primary"
                           : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-on-surface"
                           }`}
                       >
@@ -247,6 +253,64 @@ export default function AlunoForm() {
                   )}
                 </div>
               </div>
+            </Secao>
+            <Secao titulo="Endereço">
+              <Campo label="CEP">
+                <input
+                  value={form.cep}
+                  onChange={(e) =>
+                    atualizarCampo("cep", formatarCEP(e.target.value))
+                  }
+                  placeholder="00000-000"
+                  className={INPUT}
+                />
+              </Campo>
+              <Campo label="Logradouro">
+                <input
+                  value={form.logradouro}
+                  onChange={(e) => atualizarCampo("logradouro", e.target.value)}
+                  placeholder="Rua / Avenida"
+                  className={INPUT}
+                />
+              </Campo>
+              <Campo label="Número">
+                <input
+                  value={form.numero}
+                  onChange={(e) => atualizarCampo("numero", e.target.value)}
+                  className={INPUT}
+                />
+              </Campo>
+              <Campo label="Complemento">
+                <input
+                  value={form.complemento}
+                  onChange={(e) => atualizarCampo("complemento", e.target.value)}
+                  placeholder="Apto, bloco, etc."
+                  className={INPUT}
+                />
+              </Campo>
+              <Campo label="Bairro">
+                <input
+                  value={form.bairro}
+                  onChange={(e) => atualizarCampo("bairro", e.target.value)}
+                  className={INPUT}
+                />
+              </Campo>
+              <Campo label="Cidade">
+                <input
+                  value={form.cidade}
+                  onChange={(e) => atualizarCampo("cidade", e.target.value)}
+                  className={INPUT}
+                />
+              </Campo>
+              <Campo label="UF">
+                <input
+                  value={form.uf}
+                  maxLength={2}
+                  onChange={(e) => atualizarCampo("uf", e.target.value.toUpperCase())}
+                  placeholder="RS"
+                  className={INPUT}
+                />
+              </Campo>
             </Secao>
 
             <Secao titulo="Observações internas">
@@ -263,7 +327,7 @@ export default function AlunoForm() {
                   <option value="outro">Outro</option>
                 </select>
               </Campo>
-              <Campo label="Notas da equipe (não visível ao aluno)" className="md:col-span-2">
+              <Campo label="Notas da equipe" className="md:col-span-2">
                 <textarea
                   rows={3}
                   value={form.observacoesInternas}
@@ -277,14 +341,14 @@ export default function AlunoForm() {
               <button
                 type="button"
                 onClick={() => navigate("/alunos")}
-                className="px-5 py-2.5 rounded-lg text-sm border border-outline-variant hover:bg-surface-variant transition-all"
+                className="px-5 py-2.5 cursor-pointer rounded-lg text-sm border border-outline-variant hover:bg-surface-variant transition-all"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={salvando}
-                className="bg-error text-on-error px-6 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-60"
+                className="bg-primary text-on-primary cursor-pointer px-6 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-60"
               >
                 {salvando ? "Salvando..." : editando ? "Salvar alterações" : "Cadastrar aluno"}
               </button>
@@ -326,4 +390,16 @@ function formatarCPF(valor) {
     .replace(/(\d{3})(\d)/, "$1.$2")
     .replace(/(\d{3})(\d)/, "$1.$2")
     .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+function formatarCelular(valor) {
+  const numeros = valor.replace(/\D/g, "").slice(0, 11);
+
+  return numeros
+    .replace(/^(\d{2})(\d)/g, "($1) $2")
+    .replace(/(\d{4,5})(\d{4})$/, "$1-$2");
+}
+function formatarCEP(valor) {
+  const numeros = valor.replace(/\D/g, "").slice(0, 8);
+
+  return numeros.replace(/^(\d{5})(\d)/, "$1-$2");
 }

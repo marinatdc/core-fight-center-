@@ -58,7 +58,6 @@ Aluno.init(
     celular: {
       type: DataTypes.STRING(20),
       allowNull: false,
-      // Usado para notificações de cobrança e avisos via WhatsApp
     },
 
     //Endereço
@@ -91,30 +90,7 @@ Aluno.init(
       allowNull: true,
     },
 
-    //Saúde
-    restricoesMedicas: {
-      type: DataTypes.TEXT,
-      allowNull: true,
-      // Visível para o professor antes da aula
-    },
-    atestadoUrl: {
-      type: DataTypes.STRING,
-      allowNull: true,
-    },
-
-    //Plano e financeiro
-    diaVencimento: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
-      validate: {
-        min: 1,
-        max: 31,
-      },
-    },
-    dataInicio: {
-      type: DataTypes.DATEONLY,
-      allowNull: true,
-    },
+    //Plano
     status: {
       type: DataTypes.ENUM('ativo', 'inativo', 'inadimplente'),
       allowNull: false,

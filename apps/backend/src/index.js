@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import sequelize from "./database/database.js";
-import "./model/index.js"; // garante que os models e associações sejam carregados
+import "./model/index.js";
 import apiRouter from "./controller/index.js";
 
 async function inicializarServidor() {
@@ -11,17 +11,15 @@ async function inicializarServidor() {
         await sequelize.authenticate();
         console.log("Conexão com o banco de dados estabelecida com sucesso!");
 
-        await sequelize.sync(); // Cria as tabelas automaticamente se não existirem
+        await sequelize.sync(); 
         console.log("Banco de dados sincronizado!");
 
         const app = express();
         app.use(cors());
         app.use(express.json());
 
-        // Todas as rotas da API ficam sob /api
         app.use("/api", apiRouter);
 
-        // Handler de erro genérico
         app.use((err, req, res, next) => {
             console.error(err);
             res.status(500).json({ erro: "Erro interno no servidor." });

@@ -34,14 +34,12 @@ Presenca.init(
     justificativa: {
       type: DataTypes.TEXT,
       allowNull: true,
-      // Preenchido pelo professor quando a ausência é justificada
     },
   },
   {
     sequelize,
     modelName: 'Presenca',
     tableName: 'presencas',
-    // Presença não é editada após criada, apenas registrada — sem necessidade de updatedAt
     timestamps: true,
     updatedAt: false,
   }

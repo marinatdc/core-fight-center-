@@ -6,4 +6,7 @@ export const turmasApi = {
   criar: (dados) => api.post("/turmas", dados).then((r) => r.data),
   atualizar: (id, dados) => api.put(`/turmas/${id}`, dados).then((r) => r.data),
   remover: (id) => api.delete(`/turmas/${id}`).then((r) => r.data),
+  matricular: (id, alunoId) => api.post(`/turmas/${id}/alunos`, { alunoId }).then((r) => r.data),
+  desmatricular: (id, alunoId) => api.delete(`/turmas/${id}/alunos/${alunoId}`).then((r) => r.data),
+  
 };

@@ -1,7 +1,7 @@
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../database/connection.js';
 
-class Professor extends Model {}
+class Professor extends Model { }
 
 Professor.init(
   {
@@ -13,9 +13,6 @@ Professor.init(
     usuarioId: {
       type: DataTypes.INTEGER,
       allowNull: true,
-      // FK para usuarios.id — login do professor no sistema.
-      // Definida via associate() no index.js, mas declarar aqui
-      // ajuda o Sequelize a criar a coluna corretamente.
       references: {
         model: 'usuarios',
         key: 'id',
@@ -42,20 +39,39 @@ Professor.init(
       type: DataTypes.STRING(20),
       allowNull: false,
     },
-    foto: {
-      type: DataTypes.STRING,
-      allowNull: true,
-      // URL da imagem (Cloudinary, S3, etc.)
-    },
-    bio: {
-      type: DataTypes.TEXT,
-      allowNull: true,
-      // Texto de apresentação exibido no portal do aluno
-    },
     ativo: {
       type: DataTypes.BOOLEAN,
       allowNull: false,
       defaultValue: true,
+    },
+    //Endereço
+    cep: {
+      type: DataTypes.STRING(9),
+      allowNull: true,
+    },
+    logradouro: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    numero: {
+      type: DataTypes.STRING(10),
+      allowNull: true,
+    },
+    complemento: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    bairro: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    cidade: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    uf: {
+      type: DataTypes.STRING(2),
+      allowNull: true,
     },
   },
   {

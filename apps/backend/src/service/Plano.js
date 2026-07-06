@@ -14,7 +14,6 @@ Plano.init(
       type: DataTypes.STRING(80),
       allowNull: false,
       unique: true,
-      // Ex: 'Mensal', 'Trimestral', 'Semestral', 'Anual'
     },
     descricao: {
       type: DataTypes.TEXT,
@@ -23,18 +22,15 @@ Plano.init(
     duracaoMeses: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      // 1 = mensal · 3 = trimestral · 6 = semestral · 12 = anual
     },
     valor: {
       type: DataTypes.DECIMAL(8, 2),
       allowNull: false,
-      // Valor total do plano (não o valor mensal equivalente)
     },
     ativo: {
       type: DataTypes.BOOLEAN,
       allowNull: false,
       defaultValue: true,
-      // Planos inativos não aparecem como opção no cadastro de novos alunos
     },
   },
   {

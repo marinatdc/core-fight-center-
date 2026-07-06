@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { Aluno, Plano, Modalidade, Turma, Pagamento, Presenca } from '../model/index.js';
+import { Aluno, Plano, Modalidade, Turma, Presenca } from '../model/index.js';
 import { autenticar, autorizar } from '../middleware/auth.js';
 
 const router = Router();
@@ -34,15 +34,11 @@ router.get('/', autenticar, async (req, res) => {
   }
 });
 
-// GET /api/alunos/:id — detalhe completo, inclusive pagamentos e presenças
+// GET /api/alunos/:id — detalhe completo, inclusive presenças
 router.get('/:id', autenticar, async (req, res) => {
   try {
     const aluno = await Aluno.findByPk(req.params.id, {
-      include: [
-        ...INCLUDE_PADRAO,
-        { model: Pagamento, as: 'pagamentos' },
-        { model: Presenca, as: 'presencas' },
-      ],
+      include: [...INCLUDE_PADRAO, { model: Presenca, as: 'presencas' }],
     });
 
     if (!aluno) return res.status(404).json({ erro: 'Aluno não encontrado.' });

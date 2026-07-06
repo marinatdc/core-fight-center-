@@ -19,6 +19,17 @@ router.get('/', autenticar, async (req, res) => {
   }
 });
 
+router.get('/:id', autenticar, async (req, res) => {
+  try {
+    const professor = await Professor.findByPk(req.params.id, { include: INCLUDE_PADRAO });
+    if (!professor) return res.status(404).json({ erro: 'Professor não encontrado.' });
+    return res.json(professor);
+  } catch (erro) {
+    console.error('Erro ao buscar professor:', erro);
+    return res.status(500).json({ erro: 'Erro interno ao buscar professor.' });
+  }
+});
+
 router.post('/', autenticar, autorizar('admin'), async (req, res) => {
   try {
     const { modalidades, ...dados } = req.body;
@@ -44,6 +55,18 @@ router.put('/:id', autenticar, autorizar('admin'), async (req, res) => {
   } catch (erro) {
     console.error('Erro ao atualizar professor:', erro);
     return res.status(400).json({ erro: erro.message || 'Erro ao atualizar professor.' });
+  }
+});
+
+router.delete('/:id', autenticar, autorizar('admin'), async (req, res) => {
+  try {
+    const professor = await Professor.findByPk(req.params.id);
+    if (!professor) return res.status(404).json({ erro: 'Professor não encontrado.' });
+    await professor.destroy();
+    return res.status(204).send();
+  } catch (erro) {
+    console.error('Erro ao remover professor:', erro);
+    return res.status(500).json({ erro: 'Erro interno ao remover professor.' });
   }
 });
 

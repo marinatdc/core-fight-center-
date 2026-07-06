@@ -1,7 +1,7 @@
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../database/connection.js';
 
-class Turma extends Model {}
+class Turma extends Model { }
 
 Turma.init(
   {
@@ -29,11 +29,11 @@ Turma.init(
     nome: {
       type: DataTypes.STRING(80),
       allowNull: false,
-      // Ex: 'Muay Thai – Iniciantes – Seg/Qua'
     },
     diaSemana: {
-      type: DataTypes.ENUM('seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'),
+      type: DataTypes.STRING,
       allowNull: false,
+      defaultValue: 'seg',
     },
     horaInicio: {
       type: DataTypes.TIME,
@@ -46,12 +46,10 @@ Turma.init(
     sala: {
       type: DataTypes.STRING(50),
       allowNull: true,
-      // Ex: 'Sala A', 'Tatame 1'
     },
     vagas: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      // Capacidade máxima — verificar antes de inscrever um aluno na turma
     },
     nivel: {
       type: DataTypes.ENUM('iniciante', 'intermediario', 'avancado'),

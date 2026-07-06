@@ -14,7 +14,6 @@ Modalidade.init(
       type: DataTypes.STRING(80),
       allowNull: false,
       unique: true,
-      // Ex: 'Muay Thai', 'Jiu Jitsu', 'Boxe', 'Pilates', 'Funcional', 'Combate Ladies'
     },
     descricao: {
       type: DataTypes.TEXT,
@@ -23,13 +22,11 @@ Modalidade.init(
     cor: {
       type: DataTypes.STRING(7),
       allowNull: true,
-      // Hex color usado para colorir os blocos na grade semanal de aulas
       defaultValue: '#D4AF37',
     },
     icone: {
       type: DataTypes.STRING(50),
       allowNull: true,
-      // Nome do ícone Tabler para exibir no front (ex: 'ti-sword')
     },
     ativa: {
       type: DataTypes.BOOLEAN,

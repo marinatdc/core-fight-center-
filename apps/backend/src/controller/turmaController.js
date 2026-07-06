@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { Turma, Modalidade, Professor, Aluno } from '../model/index.js';
 import { autenticar, autorizar } from '../middleware/auth.js';
+import { Op } from 'sequelize';
 
 const router = Router();
 
@@ -22,10 +23,7 @@ router.get('/', autenticar, async (req, res) => {
     const turmas = await Turma.findAll({
       where,
       include: INCLUDE_PADRAO,
-      order: [
-        ['diaSemana', 'ASC'],
-        ['horaInicio', 'ASC'],
-      ],
+      order: [['horaInicio', 'ASC']],
     });
 
     return res.json(turmas);
@@ -79,6 +77,33 @@ router.delete('/:id', autenticar, autorizar('admin'), async (req, res) => {
   } catch (erro) {
     console.error('Erro ao remover turma:', erro);
     return res.status(500).json({ erro: 'Erro interno ao remover turma.' });
+  }
+});
+
+router.post('/:id/alunos', autenticar, autorizar('admin', 'recepcao'), async (req, res) => {
+  try {
+    const turma = await Turma.findByPk(req.params.id);
+    if (!turma) return res.status(404).json({ erro: 'Turma não encontrada.' });
+    const { alunoId } = req.body;
+    await turma.addAluno(alunoId);
+    const turmaCompleta = await Turma.findByPk(turma.id, { include: INCLUDE_PADRAO });
+    return res.status(201).json(turmaCompleta);
+  } catch (erro) {
+    console.error('Erro ao matricular aluno na turma:', erro);
+    return res.status(400).json({ erro: erro.message || 'Erro ao matricular aluno.' });
+  }
+});
+
+router.delete('/:id/alunos/:alunoId', autenticar, autorizar('admin', 'recepcao'), async (req, res) => {
+  try {
+    const turma = await Turma.findByPk(req.params.id);
+    if (!turma) return res.status(404).json({ erro: 'Turma não encontrada.' });
+    await turma.removeAluno(req.params.alunoId);
+    const turmaCompleta = await Turma.findByPk(turma.id, { include: INCLUDE_PADRAO });
+    return res.json(turmaCompleta);
+  } catch (erro) {
+    console.error('Erro ao desmatricular aluno da turma:', erro);
+    return res.status(400).json({ erro: erro.message || 'Erro ao desmatricular aluno.' });
   }
 });
 

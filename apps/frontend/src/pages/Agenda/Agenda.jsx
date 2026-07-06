@@ -7,13 +7,13 @@ import { turmasApi } from "../../api/turmas.js";
 import { modalidadesApi } from "../../api/catalogos.js";
 
 const DIAS = [
-  { chave: "seg", label: "SEG" },
-  { chave: "ter", label: "TER" },
-  { chave: "qua", label: "QUA" },
-  { chave: "qui", label: "QUI" },
-  { chave: "sex", label: "SEX" },
-  { chave: "sab", label: "SÁB" },
-  { chave: "dom", label: "DOM" },
+  { chave: "seg", label: "SEGUNDA" },
+  { chave: "ter", label: "TERÇA" },
+  { chave: "qua", label: "QUARTA" },
+  { chave: "qui", label: "QUINTA" },
+  { chave: "sex", label: "SEXTA" },
+  { chave: "sab", label: "SÁBADO" },
+  { chave: "dom", label: "DOMINGO" },
 ];
 
 export default function Agenda() {
@@ -45,9 +45,9 @@ export default function Agenda() {
       <div className="flex-1 overflow-y-auto p-6 lg:p-10 space-y-6 octagon-bg">
         <div className="flex flex-wrap justify-between items-end gap-4">
           <div>
-            <h2 className="font-heading text-3xl uppercase tracking-tight">Arena Schedule</h2>
-            <p className="text-on-surface-variant text-sm">
-              Reserve seu lugar na próxima sessão. Alta intensidade garantida.
+            <h2 className="font-heading text-3xl font-bold uppercase tracking-tight">HORÁRIOS</h2>
+            <p className="text-tertiary-container text-sm">
+              Turmas e horários de aula, filtradas por modalidade.
             </p>
           </div>
         </div>
@@ -56,9 +56,9 @@ export default function Agenda() {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setModalidadeFiltro(null)}
-            className={`px-5 py-2 rounded-full text-sm font-bold border transition-all ${
+            className={`px-5 py-2 rounded-full text-sm font-bold border transition-all cursor-pointer ${
               !modalidadeFiltro
-                ? "bg-error text-on-error border-error shadow-lg shadow-error/20"
+                ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20"
                 : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-on-surface"
             }`}
           >
@@ -68,9 +68,9 @@ export default function Agenda() {
             <button
               key={m.id}
               onClick={() => setModalidadeFiltro(m.id)}
-              className={`px-5 py-2 rounded-full text-sm border transition-all ${
+              className={`px-5 py-2 rounded-full text-sm border transition-all cursor-pointer ${
                 modalidadeFiltro === m.id
-                  ? "bg-error text-on-error border-error shadow-lg shadow-error/20"
+                  ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20"
                   : "bg-surface-container text-on-surface-variant border-outline-variant hover:border-on-surface"
               }`}
             >
@@ -91,8 +91,8 @@ export default function Agenda() {
                   key={dia.chave}
                   className="border-r border-outline-variant last:border-r-0 flex flex-col"
                 >
-                  <div className="p-3 text-center border-b border-outline-variant bg-surface-container-high">
-                    <p className="text-xs text-on-surface-variant">{dia.label}</p>
+                  <div className="p-3 text-center border-b border-outline-variant bg-on-primary">
+                    <p className="text-xs font-bold text-on-surface-variant">{dia.label}</p>
                   </div>
                   <div className="p-2 space-y-2 min-h-[320px]">
                     {turmasPorDia[dia.chave].length === 0 && (
