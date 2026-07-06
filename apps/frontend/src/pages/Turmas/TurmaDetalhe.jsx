@@ -166,7 +166,7 @@ export default function TurmaDetalhe() {
                 </div>
               </div>
 
-              {/* Coluna da Direita: Matrícula e Listagem de Alunos */}
+              {/* Coluna da Direita: Matrícula e Listagem de Alunos*/}
               <div className="lg:col-span-2 space-y-6">
                 
                 {/* ESTRUTURA ADICIONADA: Seção para Anexar/Matricular Aluno */}
