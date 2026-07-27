@@ -84,7 +84,24 @@ router.post('/:id/alunos', autenticar, autorizar('admin', 'recepcao'), async (re
   try {
     const turma = await Turma.findByPk(req.params.id);
     if (!turma) return res.status(404).json({ erro: 'Turma não encontrada.' });
+
     const { alunoId } = req.body;
+    if (!alunoId) return res.status(400).json({ erro: 'Informe o aluno a ser matriculado.' });
+
+    // Impede matrícula duplicada do mesmo aluno na turma
+    const jaMatriculado = await turma.hasAluno(alunoId);
+    if (jaMatriculado) {
+      return res.status(400).json({ erro: 'Este aluno já está matriculado nesta turma.' });
+    }
+
+    // Bloqueia a matrícula quando a turma já atingiu o limite máximo de vagas
+    const totalMatriculados = await turma.countAlunos();
+    if (totalMatriculados >= turma.vagas) {
+      return res.status(400).json({
+        erro: `Turma lotada: limite de ${turma.vagas} vaga(s) já foi atingido. Não é possível matricular mais alunos.`,
+      });
+    }
+
     await turma.addAluno(alunoId);
     const turmaCompleta = await Turma.findByPk(turma.id, { include: INCLUDE_PADRAO });
     return res.status(201).json(turmaCompleta);

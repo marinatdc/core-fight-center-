@@ -26,10 +26,17 @@ export default function TurmaDetalhe() {
     (aluno) => !turma?.alunos?.some((jaMatriculado) => jaMatriculado.id === aluno.id)
   ) || [];
 
+  // Turma atingiu o limite máximo de vagas configurado no cadastro
+  const turmaLotada = Boolean(turma) && (turma.alunos?.length || 0) >= turma.vagas;
+
   // Função para vincular/matricular um aluno na turma
   async function aoMatricular(e) {
     e.preventDefault();
     if (!alunoSelecionadoId) return;
+    if (turma && (turma.alunos?.length || 0) >= turma.vagas) {
+      alert(`Turma lotada: limite de ${turma.vagas} vaga(s) já foi atingido.`);
+      return;
+    }
 
     try {
       setMatriculando(true);
@@ -37,7 +44,7 @@ export default function TurmaDetalhe() {
       setAlunoSelecionadoId(""); // Reseta o select
       recarregar(); // Recarrega os dados da tela para atualizar a tabela e o contador de vagas
     } catch (err) {
-      alert("Erro ao matricular o aluno. Verifique se a turma já está cheia.");
+      alert(err.response?.data?.erro || "Erro ao matricular o aluno. Verifique se a turma já está cheia.");
     } finally {
       setMatriculando(false);
     }
@@ -174,33 +181,39 @@ export default function TurmaDetalhe() {
                   <h3 className="font-heading text-lg font-bold uppercase border-b border-outline-variant pb-3">
                     Vincular Novo Aluno
                   </h3>
-                  <form onSubmit={aoMatricular} className="flex flex-col sm:flex-row gap-3 items-end">
-                    <div className="flex-1 w-full space-y-1.5">
-                      <label className="text-[11px] text-on-surface-variant uppercase tracking-wider">
-                        Selecionar Aluno Atleta
-                      </label>
-                      <select
-                        value={alunoSelecionadoId}
-                        onChange={(e) => setAlunoSelecionadoId(e.target.value)}
-                        className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-on-surface pl-4 pr-12 py-2.5 rounded-lg outline-none transition-all cursor-pointer text-sm"
-                      >
-                        <option value="">-- Selecione um aluno para matricular --</option>
-                        {alunosDisponiveis.map((aluno) => (
-                          <option key={aluno.id} value={aluno.id}>
-                            {aluno.nome} ({aluno.email})
-                          </option>
-                        ))}
-                      </select>
+                  {turmaLotada ? (
+                    <div className="bg-error/10 border border-error/30 text-error text-sm rounded-lg px-4 py-3">
+                      Turma lotada: limite de {turma.vagas} vaga(s) já foi atingido. Remova um aluno ou aumente o número de vagas para matricular novos atletas.
                     </div>
-                    <button
-                      type="submit"
-                      disabled={matriculando || !alunoSelecionadoId}
-                      className="bg-primary text-on-primary cursor-pointer px-6 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50 h-[42px] whitespace-nowrap w-full sm:w-auto flex items-center justify-center gap-2"
-                    >
-                      <span className="material-symbols-outlined text-sm">person_add</span>
-                      {matriculando ? "Matriculando..." : "Matricular Atleta"}
-                    </button>
-                  </form>
+                  ) : (
+                    <form onSubmit={aoMatricular} className="flex flex-col sm:flex-row gap-3 items-end">
+                      <div className="flex-1 w-full space-y-1.5">
+                        <label className="text-[11px] text-on-surface-variant uppercase tracking-wider">
+                          Selecionar Aluno Atleta
+                        </label>
+                        <select
+                          value={alunoSelecionadoId}
+                          onChange={(e) => setAlunoSelecionadoId(e.target.value)}
+                          className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 text-on-surface pl-4 pr-12 py-2.5 rounded-lg outline-none transition-all cursor-pointer text-sm"
+                        >
+                          <option value="">-- Selecione um aluno para matricular --</option>
+                          {alunosDisponiveis.map((aluno) => (
+                            <option key={aluno.id} value={aluno.id}>
+                              {aluno.nome} ({aluno.email})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={matriculando || !alunoSelecionadoId}
+                        className="bg-primary text-on-primary cursor-pointer px-6 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50 h-[42px] whitespace-nowrap w-full sm:w-auto flex items-center justify-center gap-2"
+                      >
+                        <span className="material-symbols-outlined text-sm">person_add</span>
+                        {matriculando ? "Matriculando..." : "Matricular Atleta"}
+                      </button>
+                    </form>
+                  )}
                 </div>
 
                 {/* Listagem de Alunos Cadastrados na Turma */}

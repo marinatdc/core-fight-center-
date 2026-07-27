@@ -5,9 +5,9 @@ services:
     environment:
       POSTGRES_DB: core_fight_dev
       POSTGRES_USER: fight_app
-      POSTGRES_PASSWORD: "123456"
+      POSTGRES_PASSWORD: "MAredbull120804!@#"
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 

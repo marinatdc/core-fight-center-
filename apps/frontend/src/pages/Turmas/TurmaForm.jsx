@@ -20,6 +20,32 @@ const VAZIO = {
   ativa: true,
 };
 
+// Deve ficar em sincronia com DURACAO_MINIMA_MINUTOS no backend (apps/backend/src/service/Turma.js)
+const DURACAO_MINIMA_MINUTOS = 30;
+
+function converterParaMinutos(horaTexto) {
+  if (!horaTexto) return null;
+  const [horas, minutos] = horaTexto.split(":").map(Number);
+  if (Number.isNaN(horas) || Number.isNaN(minutos)) return null;
+  return horas * 60 + minutos;
+}
+
+function validarHorario(horaInicio, horaFim) {
+  const inicio = converterParaMinutos(horaInicio);
+  const fim = converterParaMinutos(horaFim);
+  if (inicio === null || fim === null) return null;
+
+  const duracao = fim - inicio;
+
+  if (duracao <= 0) {
+    return "O horário de término deve ser depois do horário de início. Não é permitido cadastrar horário 00:00 - 00:00 ou com duração zero/negativa.";
+  }
+  if (duracao < DURACAO_MINIMA_MINUTOS) {
+    return `A turma deve ter duração mínima de ${DURACAO_MINIMA_MINUTOS} minutos entre o horário de início e o de término.`;
+  }
+  return null;
+}
+
 const DIAS = [
   { valor: "seg", label: "Segunda" },
   { valor: "ter", label: "Terça" },
@@ -72,6 +98,13 @@ export default function TurmaForm() {
   async function aoSubmeter(e) {
     e.preventDefault();
     setErro(null);
+
+    const erroHorario = validarHorario(form.horaInicio, form.horaFim);
+    if (erroHorario) {
+      setErro(erroHorario);
+      return;
+    }
+
     setSalvando(true);
     try {
       const payload = {
@@ -171,6 +204,9 @@ export default function TurmaForm() {
                 <div className="space-y-1.5">
                   <label className="text-[11px] text-on-surface-variant uppercase tracking-wider">Hora fim *</label>
                   <input required type="time" value={form.horaFim} onChange={(e) => atualizarCampo("horaFim", e.target.value)} className={INPUT} />
+                  <p className="text-[11px] text-on-surface-variant">
+                    A turma deve durar pelo menos {DURACAO_MINIMA_MINUTOS} minutos.
+                  </p>
                 </div>
 
                 <div className="space-y-1.5">
